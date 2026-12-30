@@ -66,6 +66,61 @@ footer{background:var(--deep);position:relative;z-index:6;padding:60px 0;font-si
 .three,.bento{grid-template-columns:1fr}.bento .big{grid-column:auto;min-height:420px;padding:12px}.dk strong{margin-top:40px}.fq{gap:34px}.rd{padding:34px 16px 16px;gap:30px;border-radius:22px}.rt{padding:0 6px}.ways article>p{min-height:0}}@media(max-width:760px) and (max-height:700px){.proof{padding:14px;margin-top:14px}.proof dd{font-size:26px}.proof dt{font-size:13px}.proof .steel{margin-top:12px}.proof~.btns{margin-top:14px}}
 .pin .t{position:fixed!important;top:0;margin:0!important;will-change:transform}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#motes{display:none}}
+</style><style id="glass">
+/* Lit glass. One light for every panel, high on the right, the same side the sun enters the opening scene.
+   ::before is the rim: bright where it faces the light, gone on the far side, with a small return glint at the opposite corner.
+   ::after is the flare where the light strikes the top edge. --s shifts the reflection a little as the page scrolls. */
+.gc,.rd form{--r:22px;--s:0;--tint:#0420294d;isolation:isolate;border:0;border-radius:var(--r);color:#fff;
+ background:
+  linear-gradient(112deg,transparent calc(50% + var(--s)*9%),#ffffff12 calc(50.4% + var(--s)*9%),#ffffff24 calc(63% + var(--s)*9%),#ffffff08 calc(63.4% + var(--s)*9%),#ffffff12 calc(69% + var(--s)*9%),transparent calc(69.4% + var(--s)*9%)),
+  radial-gradient(95% 75% at 88% -8%,#e6fffa57,#bdf3ec1f 42%,transparent 72%),
+  radial-gradient(60% 45% at 6% 106%,#9fe6e02e,transparent 70%),
+  var(--tint);
+ -webkit-backdrop-filter:blur(8px) saturate(1.55) brightness(1.22);backdrop-filter:blur(8px) saturate(1.55) brightness(1.22);
+ box-shadow:inset -1px 2px 2px #ffffff59,inset -10px 12px 26px -14px #eafffb8c,inset 12px -14px 30px -12px #00121b8c,inset 2px -2px 3px #ffffff1f,-16px 26px 54px -12px #000c12a6}
+.gc{position:relative}.rd form{--r:26px}
+.gc::before,.rd form::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background:radial-gradient(62% 58% at 84% 0,#fff,#e9fffbb8 34%,transparent 100%),radial-gradient(34% 34% at 8% 100%,#dffaf6b3,transparent 100%),#ffffff1f;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gc::after,.rd form::after{content:"";position:absolute;z-index:3;top:-14px;right:4%;width:min(56%,300px);height:29px;pointer-events:none;translate:calc(var(--s)*-14px) 0;
+ background:radial-gradient(closest-side,#fff,#f2fffcd9 30%,transparent) center/100% 2.5px no-repeat,radial-gradient(closest-side,#fffffff2,#d8fff899 28%,transparent) center/34px 11px no-repeat,radial-gradient(closest-side,#c9fff64d,transparent) center/100% 100% no-repeat}
+.t .cards li{border:0;overflow:visible}.t .cards li>a:focus-visible{border-radius:var(--r)}
+.cards .im{border-radius:14px;box-shadow:0 0 0 1px #ffffff26,0 8px 18px -8px #000c1299}
+.t .cards li>a,.t .cards li>div{padding:11px 11px 16px;text-shadow:0 1px 10px #00141c99}
+.t .cards .d,.proof dt{color:#eef8f7}.t .cards a:hover .im{box-shadow:0 0 0 1px #ffffff73,0 8px 18px -8px #000c1299}
+.proof{padding:26px;text-shadow:0 1px 10px #00141c99}
+/* Panels on photos need more tint to keep their text readable */
+.big .gc,.ph figcaption.gc,.v2 em.gc{--tint:#04202a8f;text-shadow:0 1px 8px #00141cb3}
+.ph figcaption.gc{--r:18px}.v2 em.gc{--r:13px}.ph figcaption::after{width:60%}.v2 em::after{width:70%;height:19px;top:-9px}
+/* Ways to work: all three are glass, the middle one is clearer and catches more light */
+.ways>img{opacity:1;filter:brightness(1.25);object-position:50% 78%}.rd>img{opacity:1;filter:brightness(1.2)}
+.ways .three{gap:22px}.ways article.gc{padding:30px;border:0;background:
+  linear-gradient(112deg,transparent calc(50% + var(--s)*9%),#ffffff0d calc(50.4% + var(--s)*9%),#ffffff1c calc(63% + var(--s)*9%),#ffffff08 calc(63.4% + var(--s)*9%),#ffffff0f calc(69% + var(--s)*9%),transparent calc(69.4% + var(--s)*9%)),
+  radial-gradient(95% 60% at 88% -8%,#e6fffa4d,#bdf3ec1a 42%,transparent 72%),radial-gradient(60% 40% at 6% 106%,#9fe6e02e,transparent 70%),var(--tint)}
+.ways article.hot{--tint:#7fd6d01f;color:#fff}.ways article>p,.ways .hot>p{color:#e6f1f1}.ways li,.ways .hot li{border-color:#ffffff38}
+.b.o{background:linear-gradient(200deg,#ffffff3d,#ffffff0a 55%),#04141b73;box-shadow:inset -1px 1px 0 #ffffffd9,inset 1px -1px 0 #ffffff66,inset 0 0 0 1px #ffffff59}.b.o:hover{background:linear-gradient(200deg,#ffffff59,#ffffff1a 55%),#04141b73}
+#bar .b.o{background:#04141b}
+/* Enquiry form in the same glass, with dark wells for the fields */
+.rd form{--tint:#04202a80}.rd form small,.rd form #ok{color:#dcebeb}
+.rd form :is(input,select,textarea){background-color:#03141b99;color:#fff;border:1px solid #b9d6d6b3;border-radius:10px;box-shadow:inset 0 2px 8px #00090e80;color-scheme:dark}
+.rd form input::file-selector-button{background:#ffffff2e}.rd form option{background:#0a2730;color:#fff}
+/* Menu bar turns to dark glass once the dive ends */
+header.on{background:linear-gradient(#0c2c36b3,#04141bd1);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 10px 30px -16px #000c12b3}
+header.on::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,#ffffff14,#ffffff2e 55%,#fff 84%,#ffffff33)}
+@media(max-width:760px){.gc{--r:18px;-webkit-backdrop-filter:blur(6px) saturate(1.4) brightness(1.18);backdrop-filter:blur(6px) saturate(1.4) brightness(1.18)}.t .cards li>a,.t .cards li>div{padding:8px 8px 12px}.cards .im{border-radius:11px}.ways article.gc{padding:24px}.ways>img{object-position:50% 50%}}
+/* No blur support, or the visitor asks for less transparency: solid panels */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gc,.rd form,.ways article.gc,.ways article.hot{--tint:#0a2a34eb}}
+@media(prefers-reduced-transparency:reduce){.gc,.rd form,.ways article.gc,.ways article.hot{--tint:#0a2a34f5}header.on{background:#04141b}}
+/* The diver's lamps shine straight through these panels, so they soften and dim what is behind the text */
+.ways article.gc{--tint:#04202a80;-webkit-backdrop-filter:blur(12px) saturate(1.4) brightness(.82);backdrop-filter:blur(12px) saturate(1.4) brightness(.82);text-shadow:0 1px 8px #00141c99}
+.ways article.hot{--tint:#06303b8c;-webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(.62);backdrop-filter:blur(14px) saturate(1.6) brightness(.62)}
+.ways article .b{text-shadow:none}
+.rd form{--tint:#04202a99;-webkit-backdrop-filter:blur(12px) saturate(1.4) brightness(.8);backdrop-filter:blur(12px) saturate(1.4) brightness(.8)}
+header.on{background:linear-gradient(#0a2831e0,#04141bf0)}
+.big .gc,.ph figcaption.gc,.v2 em.gc{--tint:#04202a99;-webkit-backdrop-filter:blur(10px) saturate(1.4) brightness(.8);backdrop-filter:blur(10px) saturate(1.4) brightness(.8)}.light .big .gc p{color:#fff}
+@media(max-width:760px){#dive .gc{--tint:#04202a80;-webkit-backdrop-filter:blur(8px) saturate(1.4) brightness(.72);backdrop-filter:blur(8px) saturate(1.4) brightness(.72)}
+.ways article.gc,.ways article.hot{--tint:#04202a99;-webkit-backdrop-filter:blur(12px) saturate(1.5) brightness(.55);backdrop-filter:blur(12px) saturate(1.5) brightness(.55)}
+.big .gc{--tint:#04202ab3}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -221,4 +276,9 @@ addEventListener('scroll',()=>{const r=how.getBoundingClientRect();if(r.top>inne
 li.forEach((x,i)=>x.querySelector('button').onclick=()=>held()?scrollTo({top:how.getBoundingClientRect().top+scrollY+(how.offsetHeight-innerHeight)*(i+.5)/li.length}):show(i));
 document.querySelectorAll('[data-job]').forEach(a=>a.addEventListener('click',()=>{$('#job').value=a.dataset.job}));
 addEventListener('resize',()=>{if(sea.clientWidth!==W||Math.abs(sea.clientHeight-H)>120)size()});document.fonts.ready.then(size);size();requestAnimationFrame(tick);
-}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script><script id="glass-js">
+// The reflection on the glass drifts slightly with scrolling. Only panels on screen are touched.
+{const seen=new Set(),io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));document.querySelectorAll('.gc,#f').forEach(e=>io.observe(e));let busy=false;
+const move=()=>{busy=false;const s=Math.sin(scrollY/700).toFixed(2);for(const e of seen)if(e._s!==s){e._s=s;e.style.setProperty('--s',s)}};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(move)}},{passive:true})}
+</script></body></html>
