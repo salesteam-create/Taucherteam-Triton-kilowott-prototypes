@@ -291,17 +291,13 @@ header .lg{margin-left:4px}@media(max-width:1000px){header .lg{margin-left:auto}
 @media(min-width:761px){.sec.why h2{margin-bottom:clamp(28px,5vh,56px)!important}.wp{height:clamp(200px,100vh - 450px,40vw)}
 .help .panel>div:first-child{display:flex;flex-direction:column}.rd3{margin-top:auto!important;padding-top:48px}.help .faq summary{padding-block:clamp(18px,2.9vh,34px)}}
 @media(max-width:760px){.sec.why,.sec.help{min-height:100svh}.sec.why{padding:88px 20px 100px}.help .panel{padding:88px 20px 100px}}
-/* Scroll cue on computers: a mouse in the same water glass as the cards. It bobs, and its wheel rolls down. Touch screens keep the dive line. */
-@media(hover:hover) and (pointer:fine){.cue{--mw:40px;--mh:62px;bottom:20px!important;padding:0 0 0 calc(var(--mw)/2 + 16px)!important;height:var(--mh);line-height:var(--mh)}
-.cue i,.cue i::before,.cue i::after{animation:none}
-.cue i{--ripple: ;left:calc(var(--mw)/-2);top:0;bottom:auto;width:var(--mw);height:var(--mh);overflow:visible;clip-path:none;border-radius:50%/36% 36% 40% 40%;
- background:radial-gradient(70% 34% at 32% 12%,#ffffff8c,#ffffff00),linear-gradient(#ffffff80,#ffffff80) 50% 0/1px 17% no-repeat,linear-gradient(90deg,#ffffff00,#ffffff73 22% 78%,#ffffff00) 0 47%/100% 1px no-repeat,linear-gradient(165deg,#a6f5ee59,#4fc3c826 50%,#2aa0b059),#04303a4d;
- -webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(1.12);backdrop-filter:var(--ripple) blur(2.5px) saturate(1.5) brightness(1.12);
- box-shadow:inset 0 0 0 1px #ffffff66,inset 0 1.5px 1px #ffffffb3,inset 0 -9px 12px -7px #8ff0e699,0 12px 24px -8px #00141ccc}.ripple .cue i{--ripple:url(#water)}
-.cue i::after{left:calc(50% - 5px);top:15%;width:10px;height:27%;border-radius:5px;background:#021b22a6;box-shadow:inset 0 0 0 1px #ffffff66}
-.cue i::before{z-index:1;left:calc(50% - 2px);top:calc(15% + 3px);width:4px;height:6px;border-radius:2px;background:var(--line)}
-@media(prefers-reduced-motion:no-preference){.cue i{animation:bob 2.4s ease-in-out infinite}.cue i::before{animation:wheel 2.4s cubic-bezier(.4,0,.3,1) infinite}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes wheel{0%{transform:none;opacity:0}12%{transform:none;opacity:1}65%{transform:translateY(calc(var(--mh)*.27 - 12px));opacity:1}85%,100%{transform:translateY(calc(var(--mh)*.27 - 12px));opacity:0}}}
-@media(max-height:820px){.cue{--mw:34px;--mh:52px;bottom:10px!important;margin-left:36px}}}
+/* Scroll cue on computers: a small, flat glass mouse. It bobs, and its wheel rolls down. Touch screens keep the dive line. */
+@media(hover:hover) and (pointer:fine){.cue{bottom:22px!important;padding:0 0 0 23px!important;height:36px;line-height:36px}
+.cue i,.cue i::before{animation:none}.cue i::after{display:none}
+.cue i{--ripple: ;left:-11px;top:0;bottom:auto;width:22px;height:36px;box-sizing:border-box;border:1.5px solid #ffffffd9;border-radius:11px;overflow:visible;clip-path:none;background:#a6f5ee2e;-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:var(--ripple) blur(3px) saturate(1.4)}.ripple .cue i{--ripple:url(#water)}
+.cue i::before{left:calc(50% - 1.5px);top:6px;width:3px;height:7px;border-radius:2px;background:var(--line)}
+@media(prefers-reduced-motion:no-preference){.cue i{animation:bob 2.4s ease-in-out infinite}.cue i::before{animation:wheel 2.4s cubic-bezier(.4,0,.3,1) infinite}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes wheel{0%{transform:none;opacity:0}12%{transform:none;opacity:1}65%{transform:translateY(11px);opacity:1}85%,100%{transform:translateY(13px);opacity:0}}}
+@media(max-height:820px){.cue{bottom:12px!important;margin-left:26px}}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
