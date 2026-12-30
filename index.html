@@ -321,6 +321,10 @@ header nav{display:flex;flex-direction:column;gap:0;position:absolute;inset:0 0 
 @media(max-width:1000px){.fc p a{display:inline-block;padding:12px 0 2px}footer nav a{padding:7px 0}.nw{padding:8px 0}}
 @media(max-width:1000px) and (max-height:500px){header nav{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 32px}}
 @media(max-width:1000px){.bar3>*{flex:none}.bar3 .hint3{flex:0 1 auto;min-width:0;white-space:normal;line-height:1.2}}@media(max-width:350px){.tag3 b,.tag3{font-size:13px}.bar3 .hint3{font-size:13px}}
+/* "What you get back" on phones: every card is one full screen */
+@media(max-width:760px){.go .track article{width:100vw}.go.slide{height:calc(160vh + 390vw)}.track article{padding-top:98px;box-sizing:border-box}.slide:not(.go) :is(.open,.track article){min-height:100vh;min-height:100svh}.slide:not(.go) .open{display:grid;place-content:center}.slide:not(.go) .m3{height:380px}.m3{margin-inline:-20px}.bar3{padding-inline:20px}}
+/* One arrow for the whole site: the same bold one as in the round buttons. The spaces keep it on the line of the last word */
+.t .cards a b::after{content:"\2060\a0\a0\a0\a0\a0\a0\a0";letter-spacing:0;font:600 16px/1 Google Sans Flex,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") no-repeat right center/18px 18px}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -560,7 +564,7 @@ const up=(v,i)=>{const a=gl.createBuffer(),b=gl.createBuffer();gl.bindBuffer(gl.
 buf=shapes.map(s=>up(s.f||(s.f=new Float32Array(s.v)),s.x||(s.x=new Uint16Array(s.i))));buf.shadow=flat(2.1,BASE-.01,7);buf.water=flat(E-.002,WATER,6);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)};
 try{make()}catch(e){console.warn('3D model',e.message);return null}
 let yaw=0,pitch=.5,front=2,mapped=0,goal=0,base=0,vy=0,vp=0,off=0,raf=0,last=0,w=0,h=0,mat,eye,down=null,used=false;
-const cam=()=>{const f=1/Math.tan(.28),asp=w/h,D=Math.max(4.3*f/2,(small?2.12:2.36)*f/asp),y=base+off,T=[0,-.24,0];eye=[T[0]+D*Math.sin(y)*Math.cos(pitch),T[1]+D*Math.sin(pitch),T[2]+D*Math.cos(y)*Math.cos(pitch)];
+const cam=()=>{const f=1/Math.tan(.28),asp=w/h,D=Math.max(4.3*f/2,(small?2.3:2.36)*f/asp),y=base+off,T=[0,-.24,0];eye=[T[0]+D*Math.sin(y)*Math.cos(pitch),T[1]+D*Math.sin(pitch),T[2]+D*Math.cos(y)*Math.cos(pitch)];
  const Z=eye.map((v,i)=>(v-T[i])/D),X=[Math.cos(y),0,-Math.sin(y)],Y=[Z[1]*X[2]-Z[2]*X[1],Z[2]*X[0]-Z[0]*X[2],Z[0]*X[1]-Z[1]*X[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],r=[X,Y,Z].map(a=>-dt(a,eye)),nr=.5,fr=20,a=(fr+nr)/(nr-fr),b=2*fr*nr/(nr-fr);
  mat=new Float32Array(16);for(let i=0;i<4;i++){const c=i<3?[X[i],Y[i],Z[i]]:r;mat[i*4]=c[0]*f/asp;mat[i*4+1]=c[1]*f;mat[i*4+2]=c[2]*a+(i>2?b:0);mat[i*4+3]=-c[2]}cam.X=X;cam.Y=Y;cam.Z=Z;cam.f=f};
 const proj=p=>{const q=[0,1,3].map(r=>mat[r]*p[0]+mat[4+r]*p[1]+mat[8+r]*p[2]+mat[12+r]);return[(q[0]/q[2]*.5+.5)*w,(.5-q[1]/q[2]*.5)*h]};
@@ -639,7 +643,8 @@ function draw(){due=false;const now=scrollY,gap=now-sy;sy=!live||Math.abs(gap)<.
  if(live){const hr=how.getBoundingClientRect();if(seen(hr)){let at;if(small){const y=stp.map(e=>e.getBoundingClientRect().top+lag+22),t=H*.8;at=t<y[0]?-1:y.length-1;for(let i=0;i<y.length-1;i++)if(t>=y[i]&&t<y[i+1])at=i+(t-y[i])/(y[i+1]-y[i])}else{const p=(H*.92-stp[0].getBoundingClientRect().top-lag)/(H*.42);at=p<0?-1:cl(p)*(stp.length-1)}
   stp.forEach((e,i)=>{e.classList.toggle('on',at>=i);e.classList.toggle('now',Math.floor(at)===i);set(e,'--f',cl(at-i).toFixed(4))})}
   const q=R(slide);if(!slide.classList.contains('go')){if(seen(q))drawMesh(2.3)}else if(seen(q)){const s=-q.top/H,open=$('.open'),w=ease(cl((s+.62)/.92));set(open,'--wx',mix(31,0,w).toFixed(2)+'%');set(open,'--wy',mix(27,0,w).toFixed(2)+'%');set(open,'--wr',mix(28,0,w).toFixed(1)+'px');set(open,'--ws',mix(1.3,1,w).toFixed(4));opw.forEach((e,i)=>set(e,'--y',((1-ease(cl((s-.06-i*.07)/.26)))*125).toFixed(1)+'%'));set(open,'--po',ease(cl((s-.36)/.2)).toFixed(3));
-  const y=cl((s-IN)*H/(q.height-H-IN*H)),tw=track.offsetWidth,x=mix(W,W-tw,cl((y-.04)/.92));set(track,'transform',`translate3d(${x.toFixed(1)}px,0,0)`);set($('.open'),'transform',`translate3d(${(-cl(y*2.4)*W*.16).toFixed(1)}px,0,0)`);const bx=x+bars.parentElement.offsetLeft,g=cl((W*.92-bx)/(W*.42));set(bars,'--g',g.toFixed(3));const mx=(W-x)/W;if(mx>0)drawMesh(2.75-cl(mx)*(small?.9:1.2),mx>=.78?2:mix(-1.7,1.75,cl((mx-.2)/.58)))}}
+  const y=cl((s-IN)*H/(q.height-H-IN*H)),tw=track.offsetWidth,go=cl((y-.04)/.92)*3,x=small?W-W*Math.min(3,Math.floor(go)+ease(cl(go%1/.62))):mix(W,W-tw,go/3); // phones: each card slides in, then rests full screen
+  set(track,'transform',`translate3d(${x.toFixed(1)}px,0,0)`);set($('.open'),'transform',`translate3d(${(-cl(y*2.4)*W*.16).toFixed(1)}px,0,0)`);const bx=x+bars.parentElement.offsetLeft,g=cl((W*.92-bx)/(W*.42));set(bars,'--g',g.toFixed(3));const mx=(W-x)/W;if(mx>0)drawMesh(2.75-cl(mx)*(small?.9:1.2),mx>=.78?2:mix(-1.7,1.75,cl((mx-.2)/.58)))}}
  else if(seen(R(slide)))drawMesh(2.3)}
 const ask=()=>{if(!due){due=true;requestAnimationFrame(draw)}};
 // Jobs: one sideways row, moved with the arrows, the slide bar, a swipe or the keyboard.
