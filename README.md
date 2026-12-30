@@ -46,3 +46,7 @@ The liquid pointer effect on the hero and the dive is a plain WebGL version of R
 Fonts: Jura and Google Sans Flex, both SIL Open Font License.
 
 Client logos belong to their owners and come from each company's own website. LWL is shown as plain text for now. Confirm the client list and permission to show the logos with TRITON before going live.
+
+## Languages
+
+The DE/EN switch in the menu translates the page in place and keeps the reader at the same spot. Add `?lang=de` to the address to open it in German. All German texts are in the `DE` list in the script. They need a check by a native speaker at Triton before launch.
