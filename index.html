@@ -285,6 +285,12 @@ header .lg{margin-left:4px}@media(max-width:1000px){header .lg{margin-left:auto}
 @media(max-width:760px){.cue{bottom:72px!important;left:20px!important}}@media(max-height:560px){.cue{display:none!important}}
 /* German words are longer */
 :lang(de) .cr,:lang(de) h2,:lang(de) h3{hyphens:manual}
+/* "Less downtime" and "Good to know" each fill a screen of their own. Photos and question rows grow with the screen. */
+.sec.why{min-height:100vh;padding:104px 48px 56px}#faq{scroll-margin-top:-80px}
+.sec.help{min-height:100vh;display:grid;align-items:center;background:#1f1f1f}.help .panel,.help .faq details,.help .faq summary{color:#fff}.help .faq details,.help .faq details:last-child{border-color:#ffffff38}.help .faq p{color:#dcdcdc}.rd3{color:#b9b9b9}@media(hover:hover){.help .faq summary:hover{color:#ffa04d}}.help .panel{padding:104px 48px 64px}
+@media(min-width:761px){.sec.why h2{margin-bottom:clamp(28px,5vh,56px)!important}.wp{height:clamp(200px,100vh - 450px,40vw)}
+.help .panel>div:first-child{display:flex;flex-direction:column}.rd3{margin-top:auto!important;padding-top:48px}.help .faq summary{padding-block:clamp(18px,2.9vh,34px)}}
+@media(max-width:760px){.sec.why,.sec.help{min-height:100svh}.sec.why{padding:88px 20px 100px}.help .panel{padding:88px 20px 100px}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
