@@ -298,6 +298,9 @@ header .lg{margin-left:4px}@media(max-width:1000px){header .lg{margin-left:auto}
 .cue i::before{left:calc(50% - 1.5px);top:6px;width:3px;height:7px;border-radius:2px;background:var(--line)}
 @media(prefers-reduced-motion:no-preference){.cue i{animation:bob 2.4s ease-in-out infinite}.cue i::before{animation:wheel 2.4s cubic-bezier(.4,0,.3,1) infinite}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes wheel{0%{transform:none;opacity:0}12%{transform:none;opacity:1}65%{transform:translateY(11px);opacity:1}85%,100%{transform:translateY(13px);opacity:0}}}
 @media(max-height:820px){.cue{bottom:12px!important;margin-left:26px}}}
+/* Jobs: exactly two at a time. Photos and texts of neighbours share the same rows, so they line up. */
+@media(min-width:761px){.jg{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/2);grid-template-rows:minmax(200px,1fr) auto;gap:0 28px;scroll-snap-type:x mandatory;margin-inline:0;padding-inline:0;scroll-padding-inline:0}.jb{display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;scroll-snap-align:none}.jb:nth-child(odd){scroll-snap-align:start}.ji{align-content:start}}
+@media(min-width:761px) and (max-width:1180px){.ji{display:block}.ji .fact{margin-top:14px!important}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -391,7 +394,7 @@ function unpin(){pinned=false;dive.classList.remove('pin');for(const s of secs)s
 function arrange(){const live=gl&&!calm.matches,low=small?86:26,gap=small?12:18;
  txt.forEach(e=>{e.style.setProperty('--ih','0px');const b=e.offsetHeight;const s=e.closest('section').classList,[n,m]=s.contains('side')?[1,small?300:400]:s.contains('low')?[1,170]:[2,small?130:190];e.style.setProperty('--ih',cl((innerHeight-hh-gap-low-b)/n,60,m)+'px')});
  if(!live){plan=secs.map((s,i)=>{const y=i?s.offsetTop+s.offsetHeight/2-innerHeight/2:0;return{hs:y,he:y}});return}
- let at=0;plan=txt.map((e,i)=>{const free=innerHeight-hh-gap-low-e.offsetHeight,P=i?hh+gap+(!small&&secs[i].classList.contains('low')?Math.max(free,0):cl(free*.45,0,H*.3)):e.getBoundingClientRect().top+scrollY,hs=i?at+H*1.15:0,he=hs+(i?secs[i].classList.contains('side')?H*1.5:secs[i].classList.contains('svc')?H*.72+80:H*.3:small?100:140);at=he;return{P,hs,he}});
+ let at=0;plan=txt.map((e,i)=>{const free=innerHeight-hh-gap-low-e.offsetHeight,P=i?hh+gap+(!small&&secs[i].classList.contains('low')?Math.max(free,0):cl(free*.45,0,H*.3)):e.getBoundingClientRect().top+scrollY,hs=i?at+H*1.15:0,he=hs+(i?secs[i].classList.contains('side')?H*.45:secs[i].classList.contains('svc')?H*.72+80:H*.3:small?100:140);at=he;return{P,hs,he}});
  secs.forEach((s,i)=>{const p=plan[i];s.style.minHeight=(i?p.he-p.hs+(i<secs.length-1?H*1.15:H*.575+innerHeight):p.he+H*.575)+'px'});
  secs.forEach((s,i)=>{if(i)s.style.scrollMarginTop=s.offsetTop-(plan[i].hs+(s.classList.contains('svc')?H*.6:0))+'px'})}
 const pos=i=>{const p=plan[i];return p.P+(Y<p.hs?p.hs-Y:Y>p.he?p.he-Y:0)};
@@ -403,17 +406,14 @@ function edge(i){const l=legs[i];return!pinned||!l||Y<=l.S?null:Y>=l.S+l.span?-9
 // How far down the screen the falling dots have come. The paragraph and links fade just ahead of them, so the two never overlap.
 function front(i){const l=legs[i],n=l.E-l.S,v=(Y-l.S)/n,ob=Math.min(pos(i+1),l.low),oa=l.a[1],A=small?32:48;
  const ys=l.smp.map(s=>{const e=.86+.11*s[7],q=ease(cl((v-s[4])/(e-s[4]),0,1));return mix(s[1]+oa,s[3]+ob,q)+Math.sin(Math.PI*q)*A*((s[7]-.5)*3.6+.25)}).sort((a,b)=>b-a);return ys[ys.length*.015|0]}
-// The sideways section. Where you are on the page decides where the row is: first cards when it arrives, last cards before it leaves.
-// The arrows, a swipe and the keyboard scroll the page to the matching spot, so everything stays in step.
+// The sideways section. Only the arrows, a swipe or the keyboard move the row; scrolling the page does not.
+// Once the section is off screen the row goes back to its first card, so it always starts from the beginning.
 const hjI=secs.findIndex(s=>s.classList.contains('side')),hjRow=$('#hard'),[hjBack,hjOn]=[...document.querySelectorAll('.side .ar button')];
-let hjDrag=0,sx=0,hjGrab=null,hjAim=0,hjAt=-1e9;
+let hjDrag=0,sx=0,hjGrab=null,hjNth=0;
 const hjCards=()=>items[hjI].filter(x=>x.k>=0),hjMost=()=>{const z=hjCards().at(-1);return Math.max(0,z.l+z.w-W+spots[hjI].x)},hjStop=k=>{const l=hjCards();return Math.min(l[k].l-l[0].l,hjMost())},hjLastStop=()=>hjCards().findIndex((x,k)=>hjStop(k)>=hjMost()-1);
-const hjFrom=()=>plan[hjI].hs+H*.2,hjWay=()=>H*1.1;
-const hjWant=()=>pinned?cl(hjMost()*cl((Y-hjFrom())/hjWay(),0,1)+hjDrag,-40,hjMost()+40):0;
-// the card at the left edge; while an arrow's scroll is still under way, the card it is heading for
-const hjNth=()=>{if(performance.now()-hjAt<650)return hjAim;const s=hjMost()*cl((scrollY-hjFrom())/hjWay(),0,1),n=hjLastStop();let k=0;for(let i=1;i<=n;i++)if(Math.abs(hjStop(i)-s)<Math.abs(hjStop(k)-s))k=i;return k};
-let hjSeen='';function hjMark(){const at=pinned?hjNth():hjRow.scrollLeft,end=pinned?hjLastStop():hjRow.scrollWidth-hjRow.clientWidth-4,s=[at<(pinned?1:4),at>=end];if(hjSeen===s.join())return;hjSeen=s.join();hjBack.setAttribute('aria-disabled',s[0]);hjOn.setAttribute('aria-disabled',s[1])}
-function hjGo(d,k){if(pinned){hjAim=cl(k??hjNth()+d,0,hjLastStop());hjAt=performance.now();scrollTo({top:hjFrom()+hjWay()*hjStop(hjAim)/(hjMost()||1),behavior:'smooth'})}else hjRow.scrollBy({left:d*(hjRow.children[1].offsetLeft-hjRow.children[0].offsetLeft)});hjMark()}
+const hjWant=()=>{if(!pinned)return 0;const p=plan[hjI];if(Y<p.hs-H||Y>p.he+H)hjNth=0;return cl(hjStop(Math.min(hjNth,hjLastStop()))+hjDrag,-40,hjMost()+40)};
+let hjSeen='';function hjMark(){const at=pinned?hjNth:hjRow.scrollLeft,end=pinned?hjLastStop():hjRow.scrollWidth-hjRow.clientWidth-4,s=[at<(pinned?1:4),at>=end];if(hjSeen===s.join())return;hjSeen=s.join();hjBack.setAttribute('aria-disabled',s[0]);hjOn.setAttribute('aria-disabled',s[1])}
+function hjGo(d,k){if(pinned)hjNth=cl(k??hjNth+d,0,hjLastStop());else hjRow.scrollBy({left:d*(hjRow.children[1].offsetLeft-hjRow.children[0].offsetLeft)});hjMark()}
 hjBack.onclick=()=>hjGo(-1);hjOn.onclick=()=>hjGo(1);hjRow.addEventListener('scroll',hjMark,{passive:true});
 hjRow.addEventListener('pointerdown',e=>{if(pinned&&e.pointerType!=='mouse')hjGrab=e.clientX});
 addEventListener('pointermove',e=>{if(hjGrab!==null)hjDrag=hjGrab-e.clientX},{passive:true});
@@ -422,7 +422,7 @@ let hjRest=0;hjRow.addEventListener('wheel',e=>{if(!pinned||Math.abs(e.deltaX)<=
 function glide(i,x){const dx=(1-ease(cl((Y-plan[i].hs+H*.95)/(H*.7),0,1)))*W*.35-sx,c=(x.l+dx+x.w/2)/W;
  put(x.e,'transform',`translate3d(${dx.toFixed(1)}px,0,0)`);
  if(x.im)put(x.im,'transform',`translateX(${(cl(c-.5,-.75,.75)*-13).toFixed(2)}%) scale(1.2)`)}
-function follow(t){const dt=Math.min(100,t-last);last=t;if(pinned)hjMark();sx=Math.abs(hjWant()-sx)<.3?hjWant():mix(sx,hjWant(),1-Math.exp(-dt/45));Y=!pinned||Y<0||Math.abs(scrollY-Y)>H*1.6||Math.abs(scrollY-Y)<.3?scrollY:mix(Y,scrollY,1-Math.exp(-dt/70));
+function follow(t){const dt=Math.min(100,t-last);last=t;if(pinned)hjMark();sx=Math.abs(hjWant()-sx)<.3?hjWant():mix(sx,hjWant(),1-Math.exp(-dt/(hjDrag?30:130)));Y=!pinned||Y<0||Math.abs(scrollY-Y)>H*1.6||Math.abs(scrollY-Y)<.3?scrollY:mix(Y,scrollY,1-Math.exp(-dt/70));
  if(!pinned)return;
  txt.forEach((e,i)=>{const y=pos(i),on=y<H+60&&y+spots[i].h>-60;put(e,'opacity',on?'':'0');put(e,'pointerEvents',on?'':'none');if(!on){put(e,'transform','translate3d(0,-300vh,0)');return}put(e,'transform',`translate3d(0,${(Math.round(y*D)/D).toFixed(2)}px,0)`);
   const w=edge(i),g=w===null?0:front(i),k=w===null?0:cl((Y-legs[i].S)/60,0,1);
@@ -431,7 +431,7 @@ function follow(t){const dt=Math.min(100,t-last);last=t;if(pinned)hjMark();sx=Ma
    const side=x.k>=0&&secs[i].classList.contains('side'),en=x.k<0||side?1:ramp(Y,plan[i].hs+H*(x.k*.12-.14),plan[i].hs+H*(x.k*.12+.1)),out=1-k*(1-cl((top-g-4)/50,0,1)),o=cl(en*1.7,0,1)*out*cl((top+x.h*.6-hh)/60,0,1);
    put(x.e,'opacity',o>=1?'':o.toFixed(3));put(x.e,'pointerEvents',o<.4?'none':'');
    if(side)glide(i,x);else if(x.k>=0){put(x.e,'transform',en>=1?'':`translateY(${((1-en)*H*.3).toFixed(1)}px) scale(${(.9+.1*en).toFixed(4)})`);if(x.im)put(x.im,'transform',en>=1?'':`scale(${(1.35-.35*en).toFixed(4)})`)}}})}
-dive.addEventListener('focusin',e=>{const i=txt.findIndex(x=>x.contains(e.target));if(!pinned||i<0||!e.target.matches(':focus-visible'))return;const p=plan[i],card=secs[i].classList.contains('side')&&items[i].find(x=>x.k>=0&&x.e.contains(e.target));if(card)return hjGo(0,card.k);if(i===hjI){if(Y<p.hs||Y>p.he)scrollTo(0,hjFrom());return}const to=i?p.hs+(p.he-p.hs)*.75:0;if(Y<p.hs+(p.he-p.hs)*.6&&i||Y>p.he)scrollTo(0,to)});
+dive.addEventListener('focusin',e=>{const i=txt.findIndex(x=>x.contains(e.target));if(!pinned||i<0||!e.target.matches(':focus-visible'))return;const p=plan[i],card=secs[i].classList.contains('side')&&items[i].find(x=>x.k>=0&&x.e.contains(e.target));if(card)hjGo(0,card.k);if(i===hjI){if(Y<p.hs||Y>p.he)scrollTo(0,p.hs+H*.2);return}const to=i?p.hs+(p.he-p.hs)*.75:0;if(Y<p.hs+(p.he-p.hs)*.6&&i||Y>p.he)scrollTo(0,to)});
 calm.addEventListener('change',()=>size());
 const ramp=(v,a,b)=>ease(cl((v-a)/(b-a),0,1));
 function drawDots(t){if(!gl)return;if(calm.matches||!legs.length){heads.forEach(h=>h.style.opacity='');if(!clean){gl.clear(gl.COLOR_BUFFER_BIT);clean=true}return}
@@ -626,7 +626,7 @@ const ask=()=>{if(!due){due=true;requestAnimationFrame(draw)}};
 const row=$('.jg'),rail=$('.jt'),thumb=$('.jt i'),[prev,next]=all('.jh .ar button');
 const far=()=>row.scrollWidth-row.clientWidth;
 function mark(){const m=far(),w=cl(row.clientWidth/row.scrollWidth),p=m?cl(row.scrollLeft/m):0;thumb.style.width=w*100+'%';thumb.style.transform=`translateX(${(p*(1-w)/w*100).toFixed(2)}%)`;prev.setAttribute('aria-disabled',row.scrollLeft<4);next.setAttribute('aria-disabled',row.scrollLeft>m-4)}
-function step(d){const x=[...row.children].map(e=>Math.min(e.offsetLeft-row.children[0].offsetLeft,far())),at=row.scrollLeft,to=d>0?x.find(v=>v>at+8):x.filter(v=>v<at-8).pop();if(to!==undefined)row.scrollTo({left:to,behavior:calm.matches?'auto':'smooth'})}
+function step(d){const x=[...row.children].filter((e,i)=>small||i%2<1).map(e=>Math.min(e.offsetLeft-row.children[0].offsetLeft,far())),at=row.scrollLeft,to=d>0?x.find(v=>v>at+8):x.filter(v=>v<at-8).pop();if(to!==undefined)row.scrollTo({left:to,behavior:calm.matches?'auto':'smooth'})}
 prev.onclick=()=>step(-1);next.onclick=()=>step(1);row.addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(row);
 let hold=null;rail.addEventListener('pointerdown',e=>{const r=rail.getBoundingClientRect(),t=thumb.getBoundingClientRect(),on=e.clientX>=t.left&&e.clientX<=t.right;hold={r,w:t.width,o:on?e.clientX-t.left:t.width/2};rail.setPointerCapture(e.pointerId);row.classList.add('drag');slip(e)});
 const slip=e=>{if(hold)row.scrollLeft=(e.clientX-hold.r.left-hold.o)/(hold.r.width-hold.w)*far()};rail.addEventListener('pointermove',slip);for(const k of['pointerup','pointercancel'])rail.addEventListener(k,()=>{hold=null;row.classList.remove('drag')});
