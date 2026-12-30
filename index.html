@@ -67,33 +67,40 @@ footer{background:var(--deep);position:relative;z-index:6;padding:60px 0;font-si
 .pin .t{position:fixed!important;top:0;margin:0!important;will-change:transform}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#motes{display:none}}
 </style><style id="glass">
-/* Smoked glass: no stroke and no shine. A panel is set apart only by the frosted blur behind it, a light smoky tint and a soft shadow. */
-.gc,.rd form{--r:16px;--smoke:linear-gradient(150deg,#e6eff017,#e6eff00a);--tint:#050f1459;border:0;border-radius:var(--r);color:#fff;background:var(--smoke),var(--tint);
- -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 24px 50px -18px #00080cb3}
+/* Water glass: no stroke, no shine. Clear panels with a light aqua tint, so the scene stays visible through them.
+   --ripple bends what is behind, like looking through water. Only set where the browser supports it. */
+.gc,.rd form{--r:16px;--ripple: ;--water:linear-gradient(165deg,#8ff0e626,#3fb8bd12 45%,#1a8fa02b);--tint:#04303a33;border:0;border-radius:var(--r);color:#fff;background:var(--water),var(--tint);
+ -webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(1.12);backdrop-filter:var(--ripple) blur(2.5px) saturate(1.5) brightness(1.12);box-shadow:0 22px 44px -20px #00141c99}
 .gc{position:relative}
 .t .cards li{border:0;overflow:visible}.t .cards li>a:focus-visible{border-radius:var(--r)}
 .cards .im{border-radius:9px}.t .cards li>a,.t .cards li>div{padding:11px 11px 16px}
 .t .cards .d,.proof dt{color:#eef8f7}.proof{padding:26px}
 /* Panels on photos need more tint to keep their text readable */
-.big .gc,.ph figcaption.gc,.v2 em.gc{--tint:#04161d99;box-shadow:none}.light .big .gc p{color:#fff}
+.big .gc,.ph figcaption.gc,.v2 em.gc{--tint:#053a4699;-webkit-backdrop-filter:blur(5px) saturate(1.3) brightness(.8);backdrop-filter:var(--ripple) blur(5px) saturate(1.3) brightness(.8);box-shadow:none}.light .big .gc p{color:#fff}
 .ph figcaption.gc{--r:14px}.v2 em.gc{--r:10px}
 /* Ways to work: all three are glass. The diver's lamps sit behind them, so they are softened more. */
 .ways>img{opacity:1;filter:brightness(1.25);object-position:50% 78%}.rd>img{opacity:1;filter:brightness(1.2)}
-.ways .three{gap:22px}.ways article.gc,.ways article.hot{padding:30px;border:0;color:#fff;background:var(--smoke),var(--tint);-webkit-backdrop-filter:blur(11px) brightness(.66);backdrop-filter:blur(11px) brightness(.66)}
+.ways .three{gap:22px}.ways article.gc,.ways article.hot{padding:30px;border:0;color:#fff;background:var(--water),var(--tint);-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(.8);backdrop-filter:var(--ripple) blur(5px) saturate(1.4) brightness(.8)}
 .ways article>p,.ways .hot>p{color:#e6f1f1}.ways li,.ways .hot li{border-color:#ffffff24}
 /* Enquiry form in the same glass, with dark wells for the fields */
-.rd form{--tint:#04161d8c;-webkit-backdrop-filter:blur(11px) brightness(.72);backdrop-filter:blur(11px) brightness(.72)}.rd form small,.rd form #ok{color:#dcebeb}
+.rd form{--tint:#05303b73;-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(.75);backdrop-filter:var(--ripple) blur(5px) saturate(1.4) brightness(.75)}.rd form small,.rd form #ok{color:#dcebeb}
 .rd form :is(input,select,textarea){background-color:#03141b99;color:#fff;border:1px solid #b9d6d6b3;border-radius:8px;color-scheme:dark}
 .rd form input::file-selector-button{background:#ffffff2e}.rd form option{background:#0a2730;color:#fff}
 /* Menu bar turns to dark glass once the dive ends */
 header.on{background:#04141be0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-@media(max-width:760px){.gc{--r:14px}#dive .gc{--tint:#04161d80;-webkit-backdrop-filter:blur(9px) brightness(.75);backdrop-filter:blur(9px) brightness(.75)}
-.t .cards li>a,.t .cards li>div{padding:8px 8px 12px}.cards .im{border-radius:8px}.ways>img{object-position:50% 50%}.ways article.gc,.ways article.hot{padding:24px;--tint:#04161d8c}.big .gc{--tint:#04161db3}}
+@media(max-width:760px){.gc{--r:14px}#dive .gc{--tint:#05303b59;-webkit-backdrop-filter:blur(4px) saturate(1.4) brightness(.8);backdrop-filter:var(--ripple) blur(4px) saturate(1.4) brightness(.8)}
+.t .cards li>a,.t .cards li>div{padding:8px 8px 12px}.cards .im{border-radius:8px}.ways>img{object-position:50% 50%}.ways article.gc,.ways article.hot{padding:24px;--tint:#05303b80}.big .gc{--tint:#053a46b3}}
 /* No blur support, or the visitor asks for less transparency: solid panels */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gc,.rd form,.ways article.gc,.ways article.hot{--tint:#0a2028f0!important}}
 @media(prefers-reduced-transparency:reduce){.gc,.rd form,.ways article.gc,.ways article.hot{--tint:#0a2028f7!important}header.on{background:#04141b}}
 /* The lamps shine directly behind the middle card, so it dims them more */
-.ways article.hot{-webkit-backdrop-filter:blur(12px) brightness(.5);backdrop-filter:blur(12px) brightness(.5)}
+.ways article.hot{-webkit-backdrop-filter:blur(8px) saturate(1.3) brightness(.45);backdrop-filter:var(--ripple) blur(8px) saturate(1.3) brightness(.45)}
+.ripple :is(.gc,.rd form){--ripple:url(#water)}
+.gc,.rd form{text-shadow:0 1px 8px #00202b80}.gc .b,.rd form .b,.steel i{text-shadow:none}
+/* The lamps pass right behind the form and, on phones, the price cards */
+.rd form{-webkit-backdrop-filter:blur(6px) saturate(1.3) brightness(.55);backdrop-filter:var(--ripple) blur(6px) saturate(1.3) brightness(.55)}
+@media(max-width:760px){.ways article.gc,.ways article.hot{-webkit-backdrop-filter:blur(6px) saturate(1.3) brightness(.45);backdrop-filter:var(--ripple) blur(6px) saturate(1.3) brightness(.45)}
+#dive .gc{-webkit-backdrop-filter:blur(4px) saturate(1.4) brightness(.68);backdrop-filter:var(--ripple) blur(4px) saturate(1.4) brightness(.68)}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -249,4 +256,4 @@ addEventListener('scroll',()=>{const r=how.getBoundingClientRect();if(r.top>inne
 li.forEach((x,i)=>x.querySelector('button').onclick=()=>held()?scrollTo({top:how.getBoundingClientRect().top+scrollY+(how.offsetHeight-innerHeight)*(i+.5)/li.length}):show(i));
 document.querySelectorAll('[data-job]').forEach(a=>a.addEventListener('click',()=>{$('#job').value=a.dataset.job}));
 addEventListener('resize',()=>{if(sea.clientWidth!==W||Math.abs(sea.clientHeight-H)>120)size()});document.fonts.ready.then(size);size();requestAnimationFrame(tick);
-}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script><svg id="water-def" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="water" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg><script>/* Only Chromium can bend the background through a filter; other browsers get the same clear glass without the ripple. */if(navigator.userAgentData?.brands.some(b=>b.brand==='Chromium')||/Chrome\//.test(navigator.userAgent))document.documentElement.classList.add('ripple')</script></body></html>
