@@ -150,13 +150,7 @@ header.on{background:#1f1f1fe8}
 @media(prefers-reduced-motion:reduce){.run{animation:none;width:auto}.run ul+ul{display:none}.belt ul{flex-wrap:wrap;justify-content:center;gap:24px 70px;padding:0 24px!important;flex:1}}
 /* Jobs: names stay, photos pass */
 /* How we work: a full-width photo closes in to the centre, then the steps play around it */
-.path .hold,.slide .hold{position:relative}.shot{position:relative;margin:var(--gut);height:70vh;border-radius:28px;overflow:hidden;background:var(--char)}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot img:not(.on){clip-path:inset(100% 0 0)}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#000000b8);opacity:var(--v,1)}.shot h2{position:absolute;z-index:1;left:32px;right:32px;bottom:34px;color:#fff;opacity:var(--v,1);max-width:9em}
-.stp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;width:min(1640px,100% - 96px);margin:50px auto!important}.stp h3{font-size:25.84px;line-height:1.05;margin-bottom:10px!important}.stp p{color:#444;font-size:18px;max-width:30ch}.go4{display:none}
-.go.path{height:calc(100vh + 3000px)}.go.path .hold{position:sticky;top:0;height:100vh;overflow:hidden}
-.go .shot{position:absolute;margin:0;left:0;top:0;will-change:transform,width,height}.go .shot img{transition:clip-path .75s cubic-bezier(.76,0,.24,1);clip-path:inset(100% 0 0)}.go .shot img.on{clip-path:inset(0)}
-.go .stp{display:block;margin:0!important;width:auto}.go .stp li{position:absolute;left:48px;top:50%;width:27vw;transform:translateY(calc(-50% + 36px));opacity:0;visibility:hidden;transition:opacity .35s,transform .7s cubic-bezier(.16,1,.3,1),visibility .35s}.go .stp li.on{opacity:1;transform:translateY(-50%);visibility:visible}.go .stp h3{font-size:clamp(30.4px,3.496vw,56.24px);line-height:1;margin-bottom:18px!important}
-.go .go4{position:absolute;right:48px;top:50%;translate:0 -50%;display:grid;width:min(250px,20vw);opacity:var(--in,0);transition:opacity .3s}.go4 button{all:unset;cursor:pointer;position:relative;padding:15px 0;font:600 19px/1 Jura,Google Sans Flex,sans-serif;color:#6b6b6b;border-bottom:2px solid #dedede;transition:color .3s;letter-spacing:-.065em;font-weight:700}.go4 button.on{color:#161616}.go4 button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--act);transform:scaleX(var(--p,0));transform-origin:left}.go4 button:focus-visible{outline:3px solid var(--act);outline-offset:4px}
+.slide .hold{position:relative}
 /* Report: the page holds while white and charcoal panels slide in from the side */
 .slide{background:var(--char);color:#fff}.open{padding:110px 48px;text-align:center}.open p{font-size:20px;margin-top:18px!important;color:#dcdcdc}.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}.open>:not(img){position:relative}.slide .hold{overflow:hidden}.open{position:relative}.sec .open h2{font-size:clamp(41.04px,7.22vw,121.6px);line-height:.95}
 .track article{padding:122px 48px 48px;display:flex;flex-direction:column;gap:28px}.track .wh{background:#fff;color:#161616}.track .dk{background:var(--char)}.track h3{font-size:clamp(28.88px,3.344vw,53.2px);line-height:1}.track p{font-size:18px;max-width:44ch}.track .wh p{color:#444}.track small{color:#5c5c5c}.track .dk small{color:#b9b9b9}.track small{font-size:15px}.see{flex:1;min-height:260px;position:relative}
@@ -184,7 +178,7 @@ footer{background:#fff;padding:0 0 var(--gut)}footer .panel{padding:80px 48px 0;
 @media(max-width:1000px){.fc{grid-template-columns:1fr 1fr}.fc img{grid-column:1/-1}}
 @media(max-width:760px){:root{--gut:8px}html{background:#fff}.panel,.shot,.last .rd{border-radius:22px}.wake{padding:14vh 20px}.go.wake .hold{padding:24px}.belt ul{gap:56px;padding-right:56px!important}.belt li{height:66px}.belt img{height:38px}.belt img.t{height:64px}.belt img.m{height:52px}.belt li b{font-size:40px}
 
-.shot h2{left:20px;right:20px;bottom:24px}.stp{width:calc(100% - 40px)}.go.path{height:calc(100vh + 2200px)}.go .stp li{left:20px;right:20px;width:auto;top:auto;bottom:190px;transform:translateY(24px)}.go .stp li.on{transform:none}.go .stp h3{font-size:30.4px;margin-bottom:8px!important}.go .go4{inset:auto 20px 100px;translate:0;width:auto;grid-template-columns:repeat(4,1fr);gap:8px}.go4 button{font-size:20px;padding:12px 0}
+
 .track article{padding:86px 20px 100px;gap:20px}.go .track article{width:88vw}.go.slide{height:calc(100vh + 420vw)}.track p{font-size:16px}
 .help .panel{grid-template-columns:1fr;padding:56px 20px;gap:44px}.rd3{margin-top:32px!important}.last .rd{grid-template-columns:1fr;padding:44px 12px 12px}.last .rt{padding:0 8px}.last .rd form{padding:26px 18px;gap:26px}
 footer .panel{padding:50px 20px 0}.fc img{width:160px}.fc h3{font-size:16.72px}.cr{display:grid;margin-top:40px}}
@@ -208,7 +202,7 @@ header nav a:hover,header nav a:focus-visible,footer nav a:hover,footer nav a:fo
 
 .wake .fill{letter-spacing:-.035em!important}
 /* One accent: the orange from the TRITON logo. Dark text on it, a darker tone for text on white */
-:root{--act:#ff7a00;--line:#ff7a00}.b:not(.o),header nav a.b:not(.o){color:#1b0d00}.b:not(.o)::after{background:#ffa04d}.bars em{color:#a84a00}.go4 button:focus-visible{outline-color:#a84a00}
+:root{--act:#ff7a00;--line:#ff7a00}.b:not(.o),header nav a.b:not(.o){color:#1b0d00}.b:not(.o)::after{background:#ffa04d}.bars em{color:#a84a00}
 @media(hover:hover){.help .faq summary:hover{color:#a84a00}}
 /* Headings without shadow */
 .t,.t :is(h1,h2),.gc,.gc b{text-shadow:none}footer .panel{padding-bottom:44px}
@@ -238,6 +232,15 @@ header nav a:hover,header nav a:focus-visible,footer nav a:hover,footer nav a:fo
 header{transition:translate .45s cubic-bezier(.16,1,.3,1)}header.away:not(:focus-within){translate:0 -110%}@media(prefers-reduced-motion:reduce){header{transition:none}}
 .m3 #mesh{height:calc(100% - 62px)}@media(max-width:760px){.hint3{font-size:14px}.bar3{gap:10px}}
 .tag3>b{animation:lab1 .5s}.tag3.left>b{animation-name:lab2}@keyframes lab1{from{opacity:0}}@keyframes lab2{from{opacity:0}}
+
+/* How we work: one screen, everything visible. Photo with the heading, four steps in a row */
+.path{display:flex;flex-direction:column;height:100vh;min-height:640px;max-height:1100px;background:#fff;color:#161616}#team{scroll-margin-top:-80px}
+.shot{position:relative;flex:1;min-height:0;margin:var(--gut) var(--gut) 0;border-radius:28px;overflow:hidden;background:var(--char)}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a121600 35%,#0a1216db)}.sec.path h2{position:absolute;z-index:1;left:32px;right:32px;bottom:30px;color:#fff;font-size:clamp(30.4px,4.256vw,66.88px);line-height:1}
+.stp{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:34px 48px 48px!important}.stp li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-content:start}.stp li::before{content:counter(s);font:600 clamp(18.24px,1.52vw,24.32px)/1.15 Jura,Google Sans Flex,sans-serif;color:#a84a00;letter-spacing:-.065em;font-weight:700}.stp h3{font-size:clamp(18.24px,1.52vw,24.32px);line-height:1.15}.stp p{grid-column:2;color:#444;font-size:17px;line-height:1.5;margin-top:8px!important;max-width:30ch}
+@media(max-width:1000px) and (min-width:761px){.stp{gap:24px;padding:28px 32px 40px!important}.stp li{display:block}.stp p{font-size:16px}}
+@media(max-width:760px){.path{height:auto;min-height:0;max-height:none}.shot{flex:none;height:34vh;min-height:230px;border-radius:22px}.sec.path h2{left:20px;right:20px;bottom:20px;font-size:28.88px}.stp{grid-template-columns:1fr;gap:16px;padding:24px 20px 40px!important}.stp h3{font-size:17.48px}.stp li::before{font-size:23px}.stp p{font-size:16px;line-height:1.4;margin-top:3px!important;max-width:none}}
+.stp li{grid-template-columns:22px 1fr;align-items:baseline;font-size:17px}.stp li::before{min-width:.7em}
+@media(max-height:560px) and (min-width:761px){.path{height:auto;min-height:0}.shot{flex:none;height:64vh}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -257,9 +260,8 @@ header{transition:translate .45s cubic-bezier(.16,1,.3,1)}header.away:not(:focus
 <article class="jb"><div class="pic"><img src="img/j-crane.webp" alt="Crane working beside a canal at dusk" loading="lazy"><small>Stock photo</small></div><div class="ji"><h3>Wasserstadt Aden</h3><p>Thermal cutting freed the steel wall between the lake and the canal, so a crane could lift the sections out.</p><p class="fact"><strong>32 m</strong><span>of sheet pile wall<br>Bergkamen, August 2025</span></p></div></article>
 <article class="jb"><div class="pic"><img src="img/j-lock.webp" alt="Calm water in front of a lock" loading="lazy"><small>Stock photo</small></div><div class="ji"><h3>Papenburg seaport</h3><p>Repeated inspections of the sea lock sill and rock protection, plus work on the air-bubble system.</p><p class="fact"><strong>4 years</strong><span>of repeat inspections<br>Papenburg, 2022 to 2025</span></p></div></article>
 </div></div></div>
-<div class="sec path" id="team"><div class="hold"><div class="shot"><img class="on" src="img/team.webp" alt="Dive team preparing the air supply on a quay"><img src="img/c-lock.webp" alt=""><img src="img/site.webp" alt=""><img src="img/c-gear.webp" alt=""><img src="img/sheet.webp" alt=""><h2>From first call to final report</h2></div>
-<ol class="stp"><li><h3>Tell us about the job</h3><p>Location, depth, access and timing. Rough details are fine.</p></li><li><h3>Agree the scope</h3><p>You get a quote that sets out the work and the documents you need.</p></li><li><h3>We dive</h3><p>With our own equipment, working to DGUV Regulation 40.</p></li><li><h3>You get the findings</h3><p>A report, with photo, video or 3D records as agreed.</p></li></ol>
-<div class="go4" role="group" aria-label="Go to step"><button type="button">Call</button><button type="button">Quote</button><button type="button">Dive</button><button type="button">Report</button></div></div></div>
+<div class="sec path" id="team"><div class="shot"><img src="img/team.webp" alt="Dive team preparing the air supply on a quay" loading="lazy"><h2>From first call to final report</h2></div>
+<ol class="stp"><li><h3>Tell us about the job</h3><p>Location, depth, access and timing. Rough details are fine.</p></li><li><h3>Agree the scope</h3><p>You get a quote that sets out the work and the documents you need.</p></li><li><h3>We dive</h3><p>With our own equipment, working to DGUV Regulation 40.</p></li><li><h3>You get the findings</h3><p>A report, with photo, video or 3D records as agreed.</p></li></ol></div>
 <div class="sec slide" id="report"><div class="hold"><div class="open"><img src="img/c-bubbles.webp" alt=""><h2>What you get back</h2><p>Records you can plan with and pass on.</p></div><div class="track">
 <article class="wh"><h3>3D model</h3><div class="see m3"><canvas id="mesh" tabindex="0" role="application" aria-label="3D model of a river bed with a bridge pier. Use the arrow keys to turn it."></canvas><span class="tag3" data-at="0,-0.4,-0.66" data-face="0,0,-1"><b>Washed-out hollow</b></span><span class="tag3" data-at="0.2,0.3,-0.02" data-face="1,0,0"><b>Damaged concrete</b></span><span class="tip3" aria-hidden="true"></span><div class="bar3"><div class="sw3" role="group" aria-label="View"><button type="button" aria-pressed="true">Surface</button><button type="button" aria-pressed="false">Depth map</button></div><span class="hint3">Drag to turn</span></div></div><p>Built from underwater photos when a flat drawing is not enough. <small>Illustration with example depths.</small></p></article>
 <article class="dk"><h3>Wall thickness</h3><div class="see bars" aria-hidden="true"><i style="--h:.78"></i><i style="--h:.84"></i><i style="--h:.71"></i><i style="--h:.66"></i><i style="--h:.74"></i><i style="--h:.58"></i><i style="--h:.4" class="lo"><em>Thinnest point</em></i><i style="--h:.52"></i><i style="--h:.69"></i><i style="--h:.8"></i><i style="--h:.76"></i><i style="--h:.86"></i></div><p>Ultrasonic readings at agreed points, so you know how much steel is left. <small>Example readings.</small></p></article>
@@ -496,9 +498,9 @@ cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListene
 return(a,f)=>{if(a!==base||f!==front){base=a;front=f;ask()}}};
 {// Scroll effects for everything after the dive. One pass per frame, only for sections on screen.
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,calm=matchMedia('(prefers-reduced-motion:reduce)');
-const root=document.documentElement,path=$('.path'),slide=$('.slide'),wake=$('.wake'),why=$('.why'),scs=all('.sc'),track=$('.track'),shot=$('.shot'),shots=[...shot.querySelectorAll('img')],steps=all('.stp li'),dots=all('.go4 button'),jobs=$('.jobs .panel'),pics=all('.pic img'),bars=$('.bars'),mesh=$('#mesh');
+const root=document.documentElement,slide=$('.slide'),wake=$('.wake'),why=$('.why'),scs=all('.sc'),track=$('.track'),jobs=$('.jobs .panel'),pics=all('.pic img'),bars=$('.bars'),mesh=$('#mesh');
 const fill=$('.fill');fill.innerHTML=fill.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const words=[...fill.children];
-let W,H,small,live,due=false,step=-2;
+let W,H,small,live,due=false;
 const set=(e,k,v)=>{const n='$'+k;if(e[n]!==v){e[n]=v;k[0]==='-'?e.style.setProperty(k,v):e.style[k]=v}};
 const seen=r=>r.bottom>-H*.2&&r.top<H*1.2;
 
@@ -507,7 +509,6 @@ let model,m3=$('.m3');function drawMesh(a,front=2){if(model===undefined)model=ri
  P=(x,y,z)=>{const u=x*ca-z*sa,v=x*sa+z*ca,k=3.4/(3.4+v);return[w/2+u*s*k,h*.6+(v*.5-y)*s*k]},f=(x,z)=>{const r=Math.hypot(x,z);return .07*Math.sin(x*4+1)*Math.cos(z*3)-.34*Math.exp(-((r-.3)**2)/.03)};
  c.lineWidth=1.1;for(const flip of[0,1])for(let i=0;i<=n;i++){c.beginPath();for(let j=0;j<=n;j++){const p=i/n*2-1,q=j/n*2-1,x=flip?q:p,z=flip?p:q,o=P(x,f(x,z),z);j?c.lineTo(...o):c.moveTo(...o)}c.strokeStyle=i%4?'#1616164d':'#161616a6';c.stroke()}
  const R=.2,top=.82,ring=y=>Array.from({length:25},(_,i)=>P(Math.cos(i/12*Math.PI)*R,y,Math.sin(i/12*Math.PI)*R));const lo=ring(-.3),hi=ring(top);c.fillStyle='#d96400';c.beginPath();const L=lo.reduce((m,p)=>p[0]<m[0]?p:m),Q=lo.reduce((m,p)=>p[0]>m[0]?p:m);c.moveTo(...L);const l2=hi.reduce((m,p)=>p[0]<m[0]?p:m),q2=hi.reduce((m,p)=>p[0]>m[0]?p:m);c.lineTo(...l2);c.lineTo(...q2);c.lineTo(...Q);lo.filter(p=>p[1]>=(L[1]+Q[1])/2).sort((a,b)=>b[0]-a[0]).forEach(p=>c.lineTo(...p));c.fill();c.fillStyle='#ff7a00';c.beginPath();hi.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.fill()}
-function show(n){if(n===step)return;step=n;shots.forEach((e,i)=>{e.classList.toggle('on',i<=n+1)});steps.forEach((e,i)=>e.classList.toggle('on',i===n));dots.forEach((e,i)=>{e.classList.toggle('on',i===n);i===n?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current')})}
 let sy=scrollY;
 function draw(){due=false;const now=scrollY,gap=now-sy;sy=!live||Math.abs(gap)<.4||Math.abs(gap)>H*1.5?now:sy+gap*.16;const lag=now-sy,R=e=>{const r=e.getBoundingClientRect();return lag&&e.classList.contains('go')?{top:r.top+lag,bottom:r.bottom,height:r.height}:r};if(lag)ask();
  if(live){const wr=R(wake);if(seen(wr)){const n=words.length,p=wake.classList.contains('go')?cl((H*.12-wr.top)/(wr.height-H)/.94):1,at=p*(n+3)-1;words.forEach((w,i)=>{const o=cl((at-i)/2+.5);set(w,'--o',mix(.16,1,o).toFixed(2));set(w,'--k',p<1?cl(1-Math.abs(at-i)/2.2).toFixed(2):0)});set(fill,'transform',p<1||p==1?`scale(${mix(.94,1.05,p).toFixed(4)})`:'')}
@@ -515,14 +516,11 @@ function draw(){due=false;const now=scrollY,gap=now-sy;sy=!live||Math.abs(gap)<.
   if(seen(why.getBoundingClientRect()))scs.forEach((e,i)=>{const r=(small?e:e.parentElement).getBoundingClientRect();set(e,'--c',((1-ease(cl((H-r.top)/(H*.62)-(small?0:i*.16))))*78).toFixed(2)+'%')})}
  // Jobs: whichever photo is nearest the middle lights up its name.
 
- if(live){const r=R(path);if(seen(r)){const run=r.height-H,y=-r.top,open=Math.min(run*.26,H*1.05),k=ease(cl(y/open)),G=small?8:16,w0=W-G*2,h0=H-G*2-(small?70:0),w1=small?W-40:W*.34,h1=small?H*.43:H*.66,w=mix(w0,w1,k),h=mix(h0,h1,k),yy=mix(G,small?80:(H-h1)/2+34,k);
-  set(shot,'width',w.toFixed(1)+'px');set(shot,'height',h.toFixed(1)+'px');set(shot,'transform',`translate3d(${((W-w)/2).toFixed(1)}px,${yy.toFixed(1)}px,0)`);set(shot,'--v',(1-cl(k*2.4)).toFixed(2));set(path,'--in',cl((k-.8)*5).toFixed(2));
-  const v=cl((y-open*.86)/(run-open*.86),0,.9999)*4,n=y<open*.86?-1:v|0;show(n);dots.forEach((e,i)=>set(e,'--p',i<n?1:i===n?(v-n).toFixed(3):0))}
+ if(live){
   const q=R(slide);if(seen(q)){const y=cl(-q.top/(q.height-H)),tw=track.offsetWidth,x=mix(W,W-tw,cl((y-.04)/.92));set(track,'transform',`translate3d(${x.toFixed(1)}px,0,0)`);set($('.open'),'transform',`translate3d(${(-cl(y*2.4)*W*.16).toFixed(1)}px,0,0)`);const bx=x+bars.parentElement.offsetLeft,g=cl((W*.92-bx)/(W*.42));set(bars,'--g',g.toFixed(3));const mx=(W-x)/W;if(mx>0)drawMesh(2.75-cl(mx)*(small?.9:1.2),mx>=.78?2:mix(-1.7,1.75,cl((mx-.2)/.58)))}}
  else if(seen(R(slide)))drawMesh(2.3)}
 const ask=()=>{if(!due){due=true;requestAnimationFrame(draw)}};
-function fit(){W=root.clientWidth;H=innerHeight;small=W<=760;live=!calm.matches;const tall=H>=(small?600:560);for(const e of[path,slide,wake])e.classList.toggle('go',live&&tall);if(!live||!tall){show(-1);for(const e of[shot,track,$('.open')]){for(const k of['width','height','transform'])set(e,k,'');set(e,'--v',1)}set(bars,'--g',1);words.forEach(e=>set(e,'--o',1));}if(!live){set(jobs,'--in',1);pics.forEach(e=>set(e,'--z',1));scs.forEach(e=>set(e,'--c','0%'))}ask()}
-dots.forEach((e,i)=>e.onclick=()=>{const run=path.offsetHeight-H,o=Math.min(run*.26,H*1.05)*.86;scrollTo({top:path.getBoundingClientRect().top+scrollY+o+(run-o)*(i+.4)/4})});
+function fit(){W=root.clientWidth;H=innerHeight;small=W<=760;live=!calm.matches;const tall=H>=(small?600:560);for(const e of[slide,wake])e.classList.toggle('go',live&&tall);if(!live||!tall){for(const e of[track,$('.open')]){for(const k of['width','height','transform'])set(e,k,'');set(e,'--v',1)}set(bars,'--g',1);words.forEach(e=>set(e,'--o',1));}if(!live){set(jobs,'--in',1);pics.forEach(e=>set(e,'--z',1));scs.forEach(e=>set(e,'--c','0%'))}ask()}
 if('IntersectionObserver'in window){root.classList.add('js');const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}}),{threshold:.2});all('.rv').forEach(e=>calm.matches?e.classList.add('seen'):io.observe(e))}
 addEventListener('load',()=>(window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{if(model===undefined)model=riverModel(mesh,m3);ask()}));
 m3.addEventListener('focusin',()=>{$('.slide .hold').scrollLeft=0;if(slide.classList.contains('go')&&(r=>r.right>W+8||r.left<-8)(m3.getBoundingClientRect()))scrollTo({top:scrollY+slide.getBoundingClientRect().top+(.04+.92*W/track.offsetWidth)*(slide.offsetHeight-H)})});

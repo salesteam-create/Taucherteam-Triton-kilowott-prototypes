@@ -21,10 +21,8 @@ Stock photos from Unsplash, under the [Unsplash License](https://unsplash.com/li
 | File | Photographer | Source |
 |---|---|---|
 | `c-diver*.webp` | Oskar Kadaksoo | https://unsplash.com/photos/W4z6r3JhYns |
-| `c-gear.webp` | J.f Manzanero | https://unsplash.com/photos/QovxyL_FLTs |
 | `c-tanks*.webp` | Ivan Bandura | https://unsplash.com/photos/Ac97OqAWDvg |
 | `c-harbour*.webp` | Konstantin Artyushkevich | https://unsplash.com/photos/cCPhqjPUhOo |
-| `c-lock.webp` | Wolfgang Weiser | https://unsplash.com/photos/jj0ZG04tfZ8 |
 | `c-surface.webp` | Digital Reach | https://unsplash.com/photos/ZwcCisqoAv4 |
 | `c-bubbles.webp` | Valentin | https://unsplash.com/photos/KXCsV05zJA8 |
 | `s-pier.webp` | Paul Kapischka | https://unsplash.com/photos/kC5kGRlgZ5w |
