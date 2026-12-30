@@ -323,8 +323,10 @@ header nav{display:flex;flex-direction:column;gap:0;position:absolute;inset:0 0 
 @media(max-width:1000px){.bar3>*{flex:none}.bar3 .hint3{flex:0 1 auto;min-width:0;white-space:normal;line-height:1.2}}@media(max-width:350px){.tag3 b,.tag3{font-size:13px}.bar3 .hint3{font-size:13px}}
 /* "What you get back" on phones: every card is one full screen */
 @media(max-width:760px){.go .track article{width:100vw}.go.slide{height:calc(160vh + 390vw)}.track article{padding-top:98px;box-sizing:border-box}.slide:not(.go) :is(.open,.track article){min-height:100vh;min-height:100svh}.slide:not(.go) .open{display:grid;place-content:center}.slide:not(.go) .m3{height:380px}.m3{margin-inline:-20px}.bar3{padding-inline:20px}}
-/* One arrow for the whole site: the same bold one as in the round buttons. The spaces keep it on the line of the last word */
-.t .cards a b::after{content:"\2060\a0\a0\a0\a0\a0\a0\a0";letter-spacing:0;font:600 16px/1 Google Sans Flex,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") no-repeat right center/18px 18px}
+/* One arrow for the whole site: the same bold one as in the round buttons. Title on the left, arrow on the right of its first line */
+.t .cards a b{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.t .cards a b::after{content:"";flex:none;width:18px;height:1.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") no-repeat right center/18px 18px}
+@media(max-width:350px){.t .cards a b{gap:3px;padding-inline:3px;font-size:14px}.r .t .cards .d{padding-inline:3px}.t .cards a b::after{width:15px;background-size:15px 15px}}
 </style></head><body>
 <div id="vid" aria-hidden="true"></div><canvas id="sea" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas>
 <canvas id="dots" aria-hidden="true"></canvas>
