@@ -60,6 +60,9 @@ footer{background:var(--deep);position:relative;z-index:6;padding:60px 0;font-si
 .g3 header.on{background:#04141bf2}
 html:has(#hard:hover){overscroll-behavior-x:none}
 #dots.off{display:none}
+@media(min-width:761px) and (max-width:900px) and (min-height:501px){.r .t .cards a b{font-size:14.5px;gap:3px;padding-inline:4px}.r .t .cards .d{padding-inline:4px}}
+@media(min-width:761px) and (max-width:1100px){.m3 .tag3>b{font-size:13px;padding:7px 8px;left:12px;top:-14px}.m3 .tag3.left>b{left:auto;right:12px}}
+@media(max-width:1000px) and (max-height:500px){.side .t .cards a b{font-size:16px;gap:4px}.pin .r .t::before{content:"";position:absolute;z-index:-1;inset:-70px 12% auto -90px;height:290px;background:radial-gradient(closest-side,#021722d9 35%,#02172200);pointer-events:none}}
 </style><style id="glass">
 /* Water glass: no stroke, no shine. Clear panels with a light aqua tint, so the scene stays visible through them.
    --ripple bends what is behind, like looking through water. Only set where the browser supports it. */
@@ -490,7 +493,7 @@ let seaOn=false,deep='';calm.addEventListener('change',()=>{seaOn=false});
 function tick(t){requestAnimationFrame(tick);follow(t);const raw=cl(Y/end,0,1);
  let goal=raw;if(calm.matches){const i=stops.reduce((b,s,j)=>Math.abs(s[0]-scrollY)<Math.abs(stops[b][0]-scrollY)?j:b,0);goal=cl(stops[i][0]/end,0,1);cur=goal}
  cur=goal;if(Math.abs(cur-goal)<.0002)cur=goal;first=false;
- $('#depth').style.opacity=scrollY>end+(small?70:10)?0:1;$('header').classList.toggle('on',scrollY>end+innerHeight*.6);
+ $('#depth').style.opacity=scrollY>end+(small?70:10)||pinned&&!small&&plan.some((p,i)=>p.d&&secs[i].classList.contains('r')&&Y>p.hs-H*.7&&Y<p.u+p.d)?0:1;$('header').classList.toggle('on',scrollY>end+innerHeight*.6);
  // Text fades out before it reaches the logo and menu.
  drawDots(t);const o=1-cl(scrollY/120,0,1);put(cue,'opacity',o.toFixed(2));put(cue,'visibility',o?'':'hidden');
  if(scrollY>end+innerHeight*1.1){tp=t;if(pos3!==null){pos3=stops.length-1+.42;upW=0}return}
@@ -581,7 +584,7 @@ const tags=[...box.querySelectorAll('.tag3')].map(e=>({e,p:e.dataset.at.split(',
 const paint=()=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,small?2:1.75)*(sharp?1:low);if(!W||!H)return;w=W;h=H;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}cam();
  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const use=o=>{gl.useProgram(o.p);gl.uniformMatrix4fv(o.u.m,false,mat);gl.uniform3fv(o.u.eye,eye);gl.uniform3fv(o.u.sun,SUN);gl.uniform1f(o.u.mapped,mapped);gl.uniform1f(o.u.front,front);gl.uniform1f(o.u.pd,d)},dr=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.a);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.b);for(let i=0;i<3;i++)gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0)};
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);use(B);dr(buf.shadow);gl.disable(gl.BLEND);gl.depthMask(true);use(A);buf.forEach(dr);gl.enable(gl.BLEND);gl.depthMask(false);use(B);dr(buf.water);gl.depthMask(true);
- for(const t of tags){const[x,y]=proj(t.p),v=t.q[0]*cam.Z[0]+t.q[2]*cam.Z[2];t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;t.e.classList.toggle('left',x>w*(t.e.classList.contains('left')?.48:.58));t.e.classList.toggle('on',front>1.6&&v>.12)}};
+ for(const t of tags){const[x,y]=proj(t.p),v=t.q[0]*cam.Z[0]+t.q[2]*cam.Z[2];t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;{const b=t.e.firstElementChild.offsetWidth+22,L=x>w*(t.e.classList.contains('left')?.48:.58);t.e.classList.toggle('left',L?x>=b||x+b>w&&x>w-x:x+b>w&&x>w-x)}t.e.classList.toggle('on',front>1.6&&v>.12)}};
 // Turns by itself, once round in 40 seconds, while it is on screen. Waits while someone turns it or uses the keyboard.
 let turn=0,hold=0,shown=false,at3=null;
 let low=1,sharp=true,slow=0,rest=0;
