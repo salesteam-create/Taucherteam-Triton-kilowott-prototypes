@@ -2,30 +2,30 @@
 
 Home page design concept for Taucherteam TRITON. As you scroll, a diver descends from the surface into deep water.
 
-- `index.html`: the full page (styles, script and fonts are inline)
-- `frames/`: scroll animation frames (`d*` for desktop, `m*` for mobile)
-- `img/`: photos and illustrations (`c-*`, `s-*` and `j-*` are stock photos, `logos/` are client logos)
+There are two versions of the page:
 
-- `3d/`: second version of the page with a live 3D diver, see [3D version](#3d-version)
+- the root folder holds the current version with a live 3D diver, see [3D version](#3d-version)
+- `original/` holds the first version, where the dive is a scroll animation
 
-There is no build step. The page loads its frames over HTTP, so run it through a local server:
+There is no build step. The pages load their files over HTTP, so run them through a local server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000, or http://localhost:8000/3d/ for the 3D version. The enquiry form is a demo and sends nothing.
+Then open http://localhost:8000 for the 3D version, or http://localhost:8000/original/ for the first version. The enquiry form is a demo and sends nothing.
 
 ## 3D version
 
-The page in `3d/` replaces the animation frames with a real-time 3D scene. The diver is tied to the scroll and passes three places on the way down: a bridge pier (inspection), a harbour wall (welding) and the deep bed with a wreck (special jobs). The folder works on its own and does not use any file outside it.
+The page draws the dive as a real-time 3D scene. The diver is tied to the scroll and passes three places on the way down: a bridge pier (inspection), a harbour wall (welding) and the deep bed with a wreck (special jobs).
 
-- `3d/index.html`: the full page (styles, script and fonts are inline)
-- `3d/dive3d.js`: the 3D scene: water, light, diver, places and picture quality control
-- `3d/diver.json`: the diver's suit and skeleton, made for this project
-- `3d/scan.json`, `3d/t/`: scanned objects and surface textures (`t/s/` is the smaller set for phones)
-- `3d/three.min.js`: three.js r160
-- `3d/first.webp`: still picture of the opening, shown while the scene loads and where 3D is not available
+- `index.html`: the full page (styles, script and fonts are inline)
+- `dive3d.js`: the 3D scene: water, light, diver, places and picture quality control
+- `diver.json`: the diver's suit and skeleton, made for this project
+- `img/`: photos and illustrations (`c-*`, `s-*` and `j-*` are stock photos, `logos/` are client logos)
+- `scan.json`, `t/`: scanned objects and surface textures (`t/s/` is the smaller set for phones)
+- `three.min.js`: three.js r160
+- `first.webp`: still picture of the opening, shown while the scene loads and where 3D is not available
 
 The scene lowers its own sharpness on slower computers so that scrolling stays smooth. Visitors who prefer reduced motion get still scenes.
 
@@ -42,6 +42,14 @@ The scene lowers its own sharpness on slower computers so that scrolling stays s
 | `t/barA.webp`, `scan.json` | Crustaceans: Balanus sp. (PRI 71767) | Digital Atlas of Ancient Life, Sketchfab | CC0 |
 | `t/barB.webp`, `scan.json` | Barnacles: Balanus concavus (PRI 78785) | Digital Atlas of Ancient Life, Sketchfab | CC0 |
 | `three.min.js` | three.js | https://threejs.org | MIT |
+
+## Original version
+
+- `original/index.html`: the full page (styles, script and fonts are inline)
+- `original/frames/`: scroll animation frames (`d*` for desktop, `m*` for mobile)
+- `original/img/`: the same photos and logos as above
+
+The folder works on its own and does not use any file outside it.
 
 ## Photo and font credits
 
@@ -70,7 +78,7 @@ Stock photos from Unsplash, under the [Unsplash License](https://unsplash.com/li
 | `j-boats.webp` | Dave Meckler | https://unsplash.com/photos/4dJRKCUVdoQ |
 | `j-lock.webp` | Wolfgang Weiser | https://unsplash.com/photos/j8fZDWqUYmA |
 
-The liquid pointer effect on the hero and the dive is a plain WebGL version of RippleDistortion from [React Bits](https://reactbits.dev).
+The liquid pointer effect in the original version is a plain WebGL version of RippleDistortion from [React Bits](https://reactbits.dev).
 
 Fonts: Jura and Google Sans Flex, both SIL Open Font License.
 
